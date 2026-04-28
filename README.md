@@ -8,7 +8,7 @@
 > 배포 후 링크 추가 예정
 
 ```txt
-https://your-portfolio.vercel.app
+https://seoyeon-portfolio-two.vercel.app/
 ```
 
 ## 👩‍💻 소개
