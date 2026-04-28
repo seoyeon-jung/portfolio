@@ -1,43 +1,75 @@
 import Link from "next/link";
+import ThemeToggle from "@/components/ThemeToggle";
 
-const navItems = [
-  { href: "/", label: "Home" },
-  { href: "/projects", label: "Projects" },
-  { href: "https://github.com/seoyeon-jung", label: "GitHub", external: true },
-  { href: "https://daydream-sy.tistory.com/", label: "Blog", external: true },
+const projectMenus = [
+  { name: "Passion Load", slug: "passion-load" },
+  { name: "SODA", slug: "soda" },
+  { name: "DoDream", slug: "dodream" },
+  { name: "Nilili", slug: "nilili" },
+  { name: "Mango-Market", slug: "mango-market" },
+  { name: "Animal World", slug: "animal-world" },
 ];
 
 export default function Header() {
   return (
-    <header className="sticky top-0 z-50 border-b border-neutral-200 bg-neutral-50/80 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--background)]/85 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 md:px-8">
-        <Link href="/" className="font-bold tracking-tight">
-          Jung Seoyeon
+        <Link
+          href="/"
+          className="text-lg font-extrabold tracking-tight text-[var(--foreground)]"
+        >
+          seoyeon portfolio
         </Link>
 
-        <nav className="flex items-center gap-4 text-sm text-neutral-600">
-          {navItems.map((item) =>
-            item.external ? (
-              <a
-                key={item.href}
-                href={item.href}
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-neutral-950"
-              >
-                {item.label}
-              </a>
-            ) : (
+        <div className="flex items-center gap-6">
+          <nav className="hidden items-center gap-6 text-sm font-medium text-[var(--muted)] md:flex">
+            <Link href="/" className="transition hover:text-[var(--primary)]">
+              Home
+            </Link>
+
+            <div className="group relative">
               <Link
-                key={item.href}
-                href={item.href}
-                className="hover:text-neutral-950"
+                href="/projects"
+                className="inline-flex items-center gap-1 py-2 transition hover:text-[var(--primary)]"
               >
-                {item.label}
+                Projects
+                <span className="text-xs">⌄</span>
               </Link>
-            ),
-          )}
-        </nav>
+
+              <div className="invisible absolute right-0 top-full z-50 w-64 translate-y-2 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-2 opacity-0 shadow-xl transition-all duration-150 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                {projectMenus.map((item) => (
+                  <Link
+                    key={item.slug}
+                    href={`/projects/${item.slug}`}
+                    className="block rounded-xl px-4 py-3 text-sm text-[var(--foreground)] transition hover:bg-[var(--card-soft)] hover:text-[var(--primary)]"
+                  >
+                    {item.name}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <a
+              href="https://github.com/seoyeon-jung"
+              target="_blank"
+              rel="noreferrer"
+              className="transition hover:text-[var(--primary)]"
+            >
+              GitHub
+            </a>
+
+            <a
+              href="https://daydream-sy.tistory.com/"
+              target="_blank"
+              rel="noreferrer"
+              className="transition hover:text-[var(--primary)]"
+            >
+              Blog
+            </a>
+          </nav>
+
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   );

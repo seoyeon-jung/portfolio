@@ -29,24 +29,28 @@ export const projects: Project[] = [
   {
     slug: "passion-load",
     title: "Passion Load Service",
-    subtitle: "진행 중인 백엔드 서비스",
+    subtitle: "NestJS 기반 백엔드 서비스",
     category: "Backend",
     period: "2026.01 ~ 현재",
     role: "Backend Developer",
     description:
-      "NestJS 기반 REST API를 설계하고 구현하는 백엔드 프로젝트입니다. NDA로 인해 상세 서비스 내용은 일부 비공개입니다.",
+      "TypeScript와 NestJS를 기반으로 REST API를 설계하고 구현하는 백엔드 프로젝트입니다. Prisma ORM을 활용한 데이터 모델링, Swagger 기반 API 문서화, GitHub PR 기반 협업을 경험하고 있으며, NDA로 인해 서비스 상세 내용은 일부 비공개합니다.",
     techStack: ["TypeScript", "NestJS", "Prisma", "Swagger", "GitHub PR"],
     highlights: [
-      "NestJS 기반 REST API 설계 및 구현",
-      "Prisma ORM 기반 데이터 모델링",
-      "Swagger 기반 API 문서화",
-      "GitHub PR 기반 협업 및 코드 리뷰 참여",
+      "NestJS 모듈 구조를 기반으로 도메인별 REST API 설계 및 구현",
+      "Prisma ORM을 활용한 스키마 설계 및 데이터 접근 로직 구현",
+      "Swagger 문서화를 통해 API 명세 공유 및 협업 효율 개선",
+      "GitHub PR 기반 코드 리뷰를 통해 협업 품질 관리 경험",
     ],
     contributions: [
-      "도메인 요구사항에 맞는 API 엔드포인트를 설계했습니다.",
-      "Prisma를 활용해 데이터 모델링과 데이터 접근 로직을 구현했습니다.",
-      "Swagger 문서화를 통해 프론트엔드 및 협업자와 API 명세를 공유했습니다.",
-      "PR 기반 코드 리뷰를 통해 협업 흐름을 경험했습니다.",
+      "Controller, Service, Module 구조를 분리하여 기능별 책임이 명확한 API 구조를 설계했습니다.",
+      "Prisma Schema를 기반으로 엔티티 간 관계를 정의하고, 데이터 생성·조회·수정 흐름을 구현했습니다.",
+      "Swagger 데코레이터를 활용해 요청/응답 DTO를 문서화하고, API 테스트와 협업이 가능한 환경을 구성했습니다.",
+      "PR 단위로 기능을 분리하여 작업하고, 코드 리뷰를 통해 구현 의도와 수정 사항을 명확히 공유했습니다.",
+    ],
+    troubleshooting: [
+      "NDA 프로젝트 특성상 상세 도메인보다는 API 설계 방식, ORM 활용, 문서화, 협업 프로세스를 중심으로 정리했습니다.",
+      "NestJS의 의존성 주입 구조와 모듈 분리를 활용해 유지보수 가능한 백엔드 구조를 학습하고 적용했습니다.",
     ],
     isFeatured: true,
     isPrivate: true,
@@ -59,7 +63,7 @@ export const projects: Project[] = [
     period: "2025.03 ~ 2025.07",
     role: "Backend / Fullstack Developer",
     description:
-      "웹 에이전시와 고객사 간의 협업을 위한 올인원 프로젝트 관리 플랫폼입니다.",
+      "웹 에이전시와 고객사 간 협업을 효율화하는 프로젝트 관리 플랫폼입니다. 프로젝트 관리, 질문 게시판, 대시보드 API를 개발했으며, QueryDSL과 인덱스 최적화를 통해 질문 목록 조회 API 성능을 약 9배 개선했습니다.",
     techStack: [
       "Java",
       "Spring Boot",
@@ -80,10 +84,11 @@ export const projects: Project[] = [
       "프로젝트 CRUD 및 관리자 대시보드 API 개발",
     ],
     contributions: [
-      "관리자가 고객사 프로젝트를 생성, 조회, 수정, 삭제할 수 있는 프로젝트 관리 API를 개발했습니다.",
-      "프로젝트 상태와 진행 정보를 관리할 수 있는 관리자 대시보드 기능을 구현했습니다.",
-      "질문 목록 조회 API의 성능 저하 원인을 분석하고 복합 인덱스와 동적 쿼리를 적용했습니다.",
-      "Domain, Application, Infrastructure 계층을 분리하며 유지보수성과 확장성을 개선했습니다.",
+      "관리자가 여러 고객사 프로젝트를 생성, 조회, 수정, 삭제할 수 있는 프로젝트 관리 API를 설계하고 구현했습니다.",
+      "프로젝트 상태, 담당자, 일정 정보를 관리할 수 있도록 관리자 대시보드 데이터 흐름을 구성했습니다.",
+      "질문 목록 조회 API의 응답 지연 문제를 발견하고 StopWatch, EXPLAIN을 활용해 병목 지점을 분석했습니다.",
+      "복합 인덱스 설계와 QueryDSL 동적 쿼리를 적용해 응답 속도를 416ms에서 45ms로 개선했습니다.",
+      "기능 확장으로 복잡해진 코드를 DDD 기반 멀티 모듈 구조로 리팩토링하며 도메인 책임을 분리했습니다.",
     ],
     troubleshooting: [
       "StopWatch와 EXPLAIN을 활용해 DB 쿼리 병목을 분석했습니다.",

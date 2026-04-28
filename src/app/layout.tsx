@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Header from "@/components/Header";
+import ThemeProvider from "@/components/ThemeProvider";
 
 export const metadata: Metadata = {
   title: "정서연 | Backend Developer Portfolio",
@@ -14,12 +15,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko">
-      <body className="min-h-screen bg-neutral-50 text-neutral-900 antialiased">
-        <Header />
-        <main className="mx-auto w-full max-w-6xl px-5 py-10 md:px-8">
-          {children}
-        </main>
+    <html lang="ko" suppressHydrationWarning>
+      <body className="min-h-screen antialiased">
+        <ThemeProvider>
+          <Header />
+          <main className="mx-auto w-full max-w-6xl px-5 py-10 md:px-8">
+            {children}
+          </main>
+        </ThemeProvider>
       </body>
     </html>
   );
