@@ -4,48 +4,54 @@ import { projects } from "@/data/projects";
 
 const featuredProjects = projects.filter((project) => project.isFeatured);
 
-const skills = {
-  Backend: [
-    "Java",
-    "Spring Boot",
-    "Spring Data JPA",
-    "QueryDSL",
-    "Spring Security",
-    "JWT",
-    "NestJS",
-  ],
-  Frontend: [
-    "React",
-    "TypeScript",
-    "JavaScript",
-    "Tailwind CSS",
-    "React Query",
-  ],
-  Database: ["MySQL", "Redis", "H2"],
-  DevOps: ["AWS EC2", "RDS", "S3", "Docker", "GitHub Actions"],
-};
+const skillDetails = [
+  {
+    title: "Java / Spring Boot",
+    desc: "REST API 설계, JPA 기반 데이터 처리, QueryDSL 동적 쿼리 구현",
+  },
+  {
+    title: "NestJS",
+    desc: "모듈 기반 API 설계, Prisma ORM, Swagger 문서화",
+  },
+  {
+    title: "React / TypeScript",
+    desc: "컴포넌트 기반 UI 개발, 상태관리, API 연동 경험",
+  },
+  {
+    title: "Infra / DevOps",
+    desc: "AWS EC2, RDS, S3, Docker, GitHub Actions 경험",
+  },
+];
+
+const coreExperience = [
+  "질문 목록 조회 API 성능 개선 (416ms → 45ms)",
+  "DDD 기반 멀티 모듈 아키텍처 리팩토링",
+  "NestJS + Prisma 기반 REST API 설계",
+  "SSE 기반 실시간 댓글 알림 기능 구현",
+];
 
 export default function HomePage() {
   return (
-    <div className="space-y-24">
-      <section className="grid gap-10 py-16 md:grid-cols-[1.15fr_0.85fr] md:items-center">
+    <div className="space-y-28">
+      {/* Hero */}
+      <section className="grid gap-12 py-20 md:grid-cols-[1.15fr_0.85fr] md:items-center">
         <div>
           <p className="mb-4 text-sm font-bold uppercase tracking-[0.28em] text-[var(--primary)]">
             Backend Developer
           </p>
 
           <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-[var(--foreground)] md:text-6xl">
-            문제를 분석하고
+            문제를 분석하고,
             <br />
-            개선하는 백엔드 개발자
+            구조로 해결하는
             <br />
-            정서연입니다.
+            백엔드 개발자 정서연입니다.
           </h1>
 
           <p className="mt-6 max-w-2xl text-lg leading-8 text-[var(--muted)]">
             Java/Spring 기반 백엔드 개발을 중심으로 확장 가능한 서비스 설계와
-            성능 개선에 관심이 있습니다. React 기반 프론트엔드 경험을 바탕으로
-            API 설계부터 UI 연동까지 서비스 흐름을 이해하며 개발합니다.
+            성능 개선에 관심이 있습니다. 프론트엔드 경험을 바탕으로 사용자
+            흐름까지 이해하며 개발합니다.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
@@ -60,7 +66,7 @@ export default function HomePage() {
               href="https://github.com/seoyeon-jung"
               target="_blank"
               rel="noreferrer"
-              className="rounded-full border border-[var(--border)] bg-[var(--card)] px-5 py-3 text-sm font-semibold text-[var(--foreground)] transition hover:border-[var(--primary)] hover:text-[var(--primary)]"
+              className="rounded-full border border-[var(--border)] bg-[var(--card)] px-5 py-3 text-sm font-semibold"
             >
               GitHub
             </a>
@@ -69,136 +75,159 @@ export default function HomePage() {
               href="https://daydream-sy.tistory.com/"
               target="_blank"
               rel="noreferrer"
-              className="rounded-full border border-[var(--border)] bg-[var(--card)] px-5 py-3 text-sm font-semibold text-[var(--foreground)] transition hover:border-[var(--primary)] hover:text-[var(--primary)]"
+              className="rounded-full border border-[var(--border)] bg-[var(--card)] px-5 py-3 text-sm font-semibold"
             >
               Blog
             </a>
           </div>
         </div>
 
-        <div className="rounded-[2rem] border border-[var(--border)] bg-[var(--card)] p-7 shadow-sm">
+        <div className="rounded-[2rem] border border-[var(--border)] bg-[var(--card)] p-8 shadow-sm">
           <p className="text-sm font-semibold text-[var(--primary)]">Current</p>
+
           <h2 className="mt-3 text-2xl font-extrabold text-[var(--foreground)]">
             Passion Load Service
           </h2>
-          <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
-            NestJS 기반 REST API 설계 및 구현, Prisma ORM 기반 데이터 모델링,
-            Swagger API 문서화, GitHub PR 기반 협업을 진행하고 있습니다.
+
+          <p className="mt-4 leading-7 text-[var(--muted)]">
+            NestJS 기반 REST API 개발과 프론트엔드 UI 기능 구현을 함께 담당하고
+            있습니다. Prisma ORM 데이터 모델링, Swagger 문서화, GitHub PR 협업을
+            진행하고 있습니다.
           </p>
 
-          <div className="mt-5 flex flex-wrap gap-2">
-            {["TypeScript", "NestJS", "Prisma", "Swagger"].map((tech) => (
+          <div className="mt-6 flex flex-wrap gap-2">
+            {["NestJS", "TypeScript", "Prisma", "Swagger"].map((item) => (
               <span
-                key={tech}
-                className="rounded-full border border-[var(--border)] px-3 py-1 text-xs text-[var(--muted)]"
+                key={item}
+                className="rounded-full border border-[var(--border)] px-3 py-1 text-xs"
               >
-                {tech}
+                {item}
               </span>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="about" className="grid gap-8 md:grid-cols-[0.35fr_0.65fr]">
+      {/* About */}
+      <section className="grid gap-10 md:grid-cols-[0.35fr_0.65fr]">
         <h2 className="text-2xl font-extrabold text-[var(--foreground)]">
-          About
+          Introduce
         </h2>
 
-        <div className="space-y-4 leading-7 text-[var(--muted)]">
-          <p>
-            저는 ‘기억’보다 ‘기록’을 좋아하는 개발자입니다. 개발 블로그에 학습
-            과정과 트러블슈팅을 꾸준히 기록하며, 문제 해결 과정을 다시 활용할 수
-            있는 지식으로 남기고 있습니다.
-          </p>
-          <p>
-            프론트엔드 개발 경험을 통해 사용자의 화면과 데이터 흐름을 이해하게
-            되었고, 현재는 백엔드 개발자로서 안정적인 API, 명확한 도메인 구조,
-            성능 개선에 집중하고 있습니다.
-          </p>
+        <div className="space-y-4">
+          {[
+            "성능 병목을 분석하고 개선하는 과정에 흥미를 느낍니다.",
+            "API 설계부터 프론트엔드 연동 흐름까지 함께 고려합니다.",
+            "트러블슈팅과 학습 내용을 블로그에 꾸준히 기록합니다.",
+            "협업을 위해 문서화와 PR 리뷰 문화를 중요하게 생각합니다.",
+          ].map((item) => (
+            <div
+              key={item}
+              className="flex items-start gap-3 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4"
+            >
+              <span className="mt-1 h-2.5 w-2.5 rounded-full bg-[var(--primary)]" />
+              <p className="text-[var(--muted)]">{item}</p>
+            </div>
+          ))}
         </div>
       </section>
 
-      <section id="skills" className="space-y-6">
+      {/* Core Experience */}
+      <section className="space-y-6">
+        <h2 className="text-2xl font-extrabold text-[var(--foreground)]">
+          Core Experience
+        </h2>
+
+        <div className="grid gap-4 md:grid-cols-2">
+          {coreExperience.map((item) => (
+            <div
+              key={item}
+              className="rounded-[1.5rem] border border-[var(--border)] bg-[var(--card)] p-6 shadow-sm"
+            >
+              <p className="font-semibold text-[var(--foreground)]">{item}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* SODA Case Study */}
+      <section className="rounded-[2rem] border border-[var(--border)] bg-[var(--card)] p-10 shadow-sm">
+        <p className="text-sm font-bold uppercase tracking-[0.25em] text-[var(--primary)]">
+          Main Case Study
+        </p>
+
+        <h2 className="mt-4 text-3xl font-extrabold text-[var(--foreground)]">
+          SODA 성능 개선 프로젝트
+        </h2>
+
+        <p className="mt-4 max-w-3xl leading-8 text-[var(--muted)]">
+          질문 목록 조회 API에서 응답 속도 저하 문제를 발견했습니다. StopWatch와
+          EXPLAIN으로 병목 지점을 분석하고, 복합 인덱스 + QueryDSL 동적 쿼리를
+          적용해 성능을 개선했습니다.
+        </p>
+
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          <div className="rounded-2xl bg-[var(--card-soft)] p-6 text-center">
+            <p className="text-sm text-[var(--muted)]">Before</p>
+            <p className="mt-2 text-3xl font-extrabold">416ms</p>
+          </div>
+
+          <div className="rounded-2xl bg-[var(--card-soft)] p-6 text-center">
+            <p className="text-sm text-[var(--muted)]">After</p>
+            <p className="mt-2 text-3xl font-extrabold">45ms</p>
+          </div>
+
+          <div className="rounded-2xl bg-[var(--card-soft)] p-6 text-center">
+            <p className="text-sm text-[var(--muted)]">Improvement</p>
+            <p className="mt-2 text-3xl font-extrabold text-[var(--primary)]">
+              9.2x
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-8">
+          <Link
+            href="/projects/soda"
+            className="rounded-full bg-[var(--primary)] px-5 py-3 text-sm font-semibold text-white"
+          >
+            자세히 보기
+          </Link>
+        </div>
+      </section>
+
+      {/* Skills */}
+      <section className="space-y-6">
         <h2 className="text-2xl font-extrabold text-[var(--foreground)]">
           Skills
         </h2>
 
         <div className="grid gap-4 md:grid-cols-2">
-          {Object.entries(skills).map(([category, items]) => (
+          {skillDetails.map((skill) => (
             <div
-              key={category}
-              className="rounded-[2rem] border border-[var(--border)] bg-[var(--card)] p-6 shadow-sm"
+              key={skill.title}
+              className="rounded-[1.5rem] border border-[var(--border)] bg-[var(--card)] p-6"
             >
-              <h3 className="mb-4 font-bold text-[var(--foreground)]">
-                {category}
+              <h3 className="font-bold text-[var(--foreground)]">
+                {skill.title}
               </h3>
-
-              <div className="flex flex-wrap gap-2">
-                {items.map((item) => (
-                  <span
-                    key={item}
-                    className="rounded-full border border-[var(--border)] px-3 py-1 text-sm text-[var(--muted)]"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
+              <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
+                {skill.desc}
+              </p>
             </div>
           ))}
         </div>
       </section>
 
-      <section id="experience" className="space-y-6">
-        <h2 className="text-2xl font-extrabold text-[var(--foreground)]">
-          Experience
-        </h2>
-
-        <div className="space-y-4">
-          {[
-            {
-              period: "2026.01 ~ 현재",
-              title: "Passion Load Service",
-              desc: "NestJS 기반 백엔드 개발 / NDA로 상세 내용 일부 비공개",
-            },
-            {
-              period: "2025.03 ~ 2025.07",
-              title: "SODA",
-              desc: "프로젝트 관리 플랫폼 백엔드/풀스택 개발, API 성능 개선, DDD 리팩토링",
-            },
-            {
-              period: "2024.11 ~ 2024.12",
-              title: "DoDream",
-              desc: "개발자 학습 문제 공유 플랫폼 백엔드/풀스택 개발",
-            },
-          ].map((item) => (
-            <div
-              key={item.title}
-              className="rounded-[2rem] border border-[var(--border)] bg-[var(--card)] p-6 shadow-sm"
-            >
-              <p className="text-sm text-[var(--muted)]">{item.period}</p>
-              <h3 className="mt-2 text-lg font-extrabold text-[var(--foreground)]">
-                {item.title}
-              </h3>
-              <p className="mt-2 text-sm text-[var(--muted)]">{item.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section id="projects" className="space-y-6">
-        <div className="flex items-end justify-between gap-4">
-          <div>
-            <h2 className="text-2xl font-extrabold text-[var(--foreground)]">
-              Featured Projects
-            </h2>
-            <p className="mt-2 text-[var(--muted)]">
-              백엔드 중심의 최근 프로젝트와 성과 중심 프로젝트입니다.
-            </p>
-          </div>
+      {/* Featured Projects */}
+      <section className="space-y-6">
+        <div className="flex items-end justify-between">
+          <h2 className="text-2xl font-extrabold text-[var(--foreground)]">
+            Featured Projects
+          </h2>
 
           <Link
             href="/projects"
-            className="text-sm font-semibold text-[var(--primary)] underline-offset-4 hover:underline"
+            className="text-sm font-semibold text-[var(--primary)]"
           >
             전체 보기
           </Link>
@@ -211,33 +240,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section
-        id="study"
-        className="rounded-[2rem] border border-[var(--border)] bg-[var(--card)] p-8 shadow-sm"
-      >
-        <h2 className="text-2xl font-extrabold text-[var(--foreground)]">
-          Study & Blog
-        </h2>
-
-        <p className="mt-4 leading-7 text-[var(--muted)]">
-          실수를 반복하지 않기 위해 학습 내용과 트러블슈팅을 블로그에
-          기록합니다. 프로젝트에서 만난 문제, 라이브러리 사용법, 성능 개선 과정
-          등을 정리하며 꾸준히 성장하고 있습니다.
-        </p>
-
-        <div className="mt-6">
-          <a
-            href="https://daydream-sy.tistory.com/"
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-full bg-[var(--primary)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[var(--primary-hover)]"
-          >
-            블로그 바로가기
-          </a>
-        </div>
-      </section>
-
-      <section id="contact" className="pb-10">
+      {/* Contact */}
+      <section className="pb-10">
         <h2 className="text-2xl font-extrabold text-[var(--foreground)]">
           Contact
         </h2>

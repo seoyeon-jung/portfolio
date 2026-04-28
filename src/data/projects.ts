@@ -29,18 +29,18 @@ export const projects: Project[] = [
   {
     slug: "passion-load",
     title: "Passion Load Service",
-    subtitle: "NestJS 기반 백엔드 서비스",
-    category: "Backend",
+    subtitle: "NestJS + TypeScript 기반 풀스택 서비스",
+    category: "Fullstack",
     period: "2026.01 ~ 현재",
-    role: "Backend Developer",
+    role: "Fullstack Developer",
     description:
-      "TypeScript와 NestJS를 기반으로 REST API를 설계하고 구현하는 백엔드 프로젝트입니다. Prisma ORM을 활용한 데이터 모델링, Swagger 기반 API 문서화, GitHub PR 기반 협업을 경험하고 있으며, NDA로 인해 서비스 상세 내용은 일부 비공개합니다.",
+      "NestJS 기반 백엔드 API와 프론트엔드 화면 개발을 함께 담당하는 풀스택 프로젝트입니다. Prisma ORM 기반 데이터 모델링, Swagger 문서화, UI 개발 및 GitHub PR 협업을 진행하고 있습니다.",
     techStack: ["TypeScript", "NestJS", "Prisma", "Swagger", "GitHub PR"],
     highlights: [
-      "NestJS 모듈 구조를 기반으로 도메인별 REST API 설계 및 구현",
-      "Prisma ORM을 활용한 스키마 설계 및 데이터 접근 로직 구현",
-      "Swagger 문서화를 통해 API 명세 공유 및 협업 효율 개선",
-      "GitHub PR 기반 코드 리뷰를 통해 협업 품질 관리 경험",
+      "NestJS 기반 REST API 설계 및 구현",
+      "Prisma ORM 기반 데이터 모델링",
+      "프론트엔드 UI 기능 개발 및 API 연동",
+      "Swagger 문서화 및 GitHub PR 협업",
     ],
     contributions: [
       "Controller, Service, Module 구조를 분리하여 기능별 책임이 명확한 API 구조를 설계했습니다.",
