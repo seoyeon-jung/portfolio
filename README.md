@@ -4,9 +4,6 @@
 백엔드 / 풀스택 개발 경험, 프로젝트 성과, 기술 스택, 학습 기록을 정리했습니다.
 
 ## 🔗 배포 링크
-
-> 배포 후 링크 추가 예정
-
 ```txt
 https://seoyeon-portfolio-two.vercel.app/
 ```
