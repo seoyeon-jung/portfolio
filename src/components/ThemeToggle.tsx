@@ -11,11 +11,11 @@ export default function ThemeToggle() {
     <button
       type="button"
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--card)] text-sm transition hover:border-[var(--primary)] hover:text-[var(--primary)]"
+      className="text-sm text-[var(--muted)] transition-colors hover:text-[var(--foreground)]"
       aria-label="toggle theme"
       suppressHydrationWarning
     >
-      <span suppressHydrationWarning>{isDark ? "☀️" : "🌙"}</span>
+      <span suppressHydrationWarning>{isDark ? "Light" : "Dark"}</span>
     </button>
   );
 }

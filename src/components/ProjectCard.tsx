@@ -1,74 +1,47 @@
 import Link from "next/link";
 import type { Project } from "@/data/projects";
 
+/** 리스트형 프로젝트 항목: 왼쪽 기간, 오른쪽 제목·설명·기술 */
 export default function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="group relative overflow-hidden rounded-[2rem] border border-[var(--border)] bg-[var(--card)] p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
-      <div className="absolute right-0 top-0 h-24 w-24 rounded-bl-full bg-[var(--card-soft)] opacity-70" />
+    <Link
+      href={`/projects/${project.slug}`}
+      className="group grid gap-2 border-t border-[var(--border)] py-6 md:grid-cols-[9rem_1fr] md:gap-6"
+    >
+      <p className="pt-0.5 text-sm tabular-nums text-[var(--subtle)]">
+        {project.period}
+      </p>
 
-      <div className="relative">
-        <div className="mb-5 flex items-start justify-between gap-4">
-          <div>
-            <p className="mb-2 text-xs font-bold uppercase tracking-[0.22em] text-[var(--primary)]">
-              {project.category}
-            </p>
-
-            <Link href={`/projects/${project.slug}`}>
-              <h3 className="text-xl font-extrabold text-[var(--foreground)] group-hover:text-[var(--primary)]">
-                {project.title}
-              </h3>
-            </Link>
-
-            <p className="mt-1 text-sm text-[var(--muted)]">
-              {project.subtitle}
-            </p>
-
-            {project.award && <AwardBadge award={project.award} />}
-          </div>
-
-          <span className="rounded-full border border-[var(--border)] px-3 py-1 text-xs text-[var(--muted)]">
-            {project.period}
+      <div>
+        <h3 className="flex items-center gap-2 text-lg font-semibold text-[var(--foreground)]">
+          <span className="underline-offset-4 group-hover:underline">
+            {project.title}
           </span>
-        </div>
+          <span
+            aria-hidden="true"
+            className="text-[var(--subtle)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--foreground)]"
+          >
+            →
+          </span>
+        </h3>
 
-        <p className="mb-5 line-clamp-3 text-sm leading-6 text-[var(--muted)]">
-          {project.description}
+        <p className="mt-1 text-[15px] text-[var(--muted)]">
+          {project.subtitle}
         </p>
 
-        <div className="mb-5 flex flex-wrap gap-2">
-          {project.techStack.slice(0, 6).map((tech) => (
-            <span
-              key={tech}
-              className="rounded-full border border-[var(--border)] px-3 py-1 text-xs text-[var(--muted)]"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
+        {project.award && <AwardBadge award={project.award} />}
 
-        <ul className="mb-6 space-y-2 text-sm text-[var(--muted)]">
-          {project.highlights.slice(0, 3).map((item) => (
-            <li key={item} className="flex gap-2">
-              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--primary)]" />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-
-        <Link
-          href={`/projects/${project.slug}`}
-          className="inline-flex rounded-full bg-[var(--primary)] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[var(--primary-hover)]"
-        >
-          자세히 보기 →
-        </Link>
+        <p className="mt-3 text-sm text-[var(--subtle)]">
+          {project.techStack.slice(0, 5).join(" · ")}
+        </p>
       </div>
-    </article>
+    </Link>
   );
 }
 
 export function AwardBadge({ award }: { award: string }) {
   return (
-    <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[var(--primary)] px-3 py-1 text-xs font-bold text-white">
+    <span className="mt-3 inline-flex items-center gap-1.5 rounded border border-[var(--foreground)] px-2 py-0.5 text-xs font-medium text-[var(--foreground)]">
       <span aria-hidden="true">★</span>
       {award}
     </span>

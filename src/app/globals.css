@@ -1,25 +1,32 @@
 @import "tailwindcss";
 
+/* 무채색 팔레트: 강조는 색이 아니라 굵기·크기·명도 차이로 표현한다 */
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
-  --muted: #475569;
+  --background: #ffffff;
+  --foreground: #111111;
+  --muted: #6b6b6b;
+  --subtle: #9a9a9a;
   --card: #ffffff;
-  --card-soft: #eff6ff;
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
-  --border: #e2e8f0;
+  --card-soft: #f5f5f5;
+  --primary: #111111;
+  --primary-hover: #333333;
+  --border: #e8e8e8;
 }
 
 .dark {
-  --background: #020617;
-  --foreground: #f8fafc;
-  --muted: #94a3b8;
-  --card: #0f172a;
-  --card-soft: #172554;
-  --primary: #60a5fa;
-  --primary-hover: #3b82f6;
-  --border: #1e293b;
+  --background: #0e0e0e;
+  --foreground: #ededed;
+  --muted: #a1a1a1;
+  --subtle: #6f6f6f;
+  --card: #0e0e0e;
+  --card-soft: #1a1a1a;
+  --primary: #ededed;
+  --primary-hover: #cccccc;
+  --border: #262626;
+}
+
+@theme inline {
+  --font-sans: var(--font-pretendard), system-ui, -apple-system, sans-serif;
 }
 
 html {
@@ -27,22 +34,14 @@ html {
 }
 
 body {
-  background:
-    radial-gradient(
-      circle at top left,
-      rgba(37, 99, 235, 0.08),
-      transparent 28rem
-    ),
-    radial-gradient(
-      circle at bottom right,
-      rgba(59, 130, 246, 0.05),
-      transparent 24rem
-    ),
-    var(--background);
+  background: var(--background);
   color: var(--foreground);
+  font-family: var(--font-sans);
+  letter-spacing: -0.01em;
+  word-break: keep-all;
 }
 
 ::selection {
-  background: var(--primary);
-  color: white;
+  background: var(--foreground);
+  color: var(--background);
 }
