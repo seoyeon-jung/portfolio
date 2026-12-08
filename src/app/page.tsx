@@ -3,6 +3,7 @@ import ProjectCard from "@/components/ProjectCard";
 import { projects } from "@/data/projects";
 
 const featuredProjects = projects.filter((project) => project.isFeatured);
+const currentProject = projects.find((project) => project.slug === "doksoing");
 
 const skillDetails = [
   {
@@ -18,16 +19,20 @@ const skillDetails = [
     desc: "컴포넌트 기반 UI 개발, 상태관리, API 연동 경험",
   },
   {
-    title: "Infra / DevOps",
-    desc: "AWS EC2, RDS, S3, Docker, GitHub Actions 경험",
+    title: "Infra / Test",
+    desc: "Docker Compose, GCP, AWS, GitHub Actions, Testcontainers 기반 실제 MySQL 테스트",
+  },
+  {
+    title: "AI 도구",
+    desc: "Claude Code에 규칙 파일(CLAUDE.md)과 계획 승인 절차를 두고, 테스트와 기록으로 AI 결과를 검증",
   },
 ];
 
 const coreExperience = [
-  "질문 목록 조회 API 성능 개선 (416ms → 45ms)",
-  "DDD 기반 멀티 모듈 아키텍처 리팩토링",
-  "NestJS + Prisma 기반 REST API 설계",
-  "SSE 기반 실시간 댓글 알림 기능 구현",
+  "독서잉: 기획부터 배포까지 1인 개발, 테스트 349개",
+  "동시 요청 100개에서도 '읽는 중 최대 10권' 유지 (비관적 락)",
+  "SODA 질문 목록 조회 API 416ms → 45ms, 661ms → 129ms",
+  "DoDream: KOSTA 최종 프로젝트 최우수상, 팀장 + 프론트엔드 총괄",
 ];
 
 export default function HomePage() {
@@ -37,21 +42,20 @@ export default function HomePage() {
       <section className="grid gap-12 py-20 md:grid-cols-[1.15fr_0.85fr] md:items-center">
         <div>
           <p className="mb-4 text-sm font-bold uppercase tracking-[0.28em] text-[var(--primary)]">
-            Backend Developer
+            Software Engineer
           </p>
 
           <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-[var(--foreground)] md:text-6xl">
-            문제를 분석하고,
+            서비스를
             <br />
-            구조로 해결하는
+            끝까지 만드는
             <br />
-            백엔드 개발자 정서연입니다.
+            개발자 정서연입니다.
           </h1>
 
           <p className="mt-6 max-w-2xl text-lg leading-8 text-[var(--muted)]">
-            Java/Spring 기반 백엔드 개발을 중심으로 확장 가능한 서비스 설계와
-            성능 개선에 관심이 있습니다. 프론트엔드 경험을 바탕으로 사용자
-            흐름까지 이해하며 개발합니다.
+            Java/Spring 백엔드를 중심으로, 프론트엔드와 AI 도구까지 활용해
+            서비스를 끝까지 만드는 개발자입니다.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
@@ -86,24 +90,45 @@ export default function HomePage() {
           <p className="text-sm font-semibold text-[var(--primary)]">Current</p>
 
           <h2 className="mt-3 text-2xl font-extrabold text-[var(--foreground)]">
-            Passion Load Service
+            독서잉
           </h2>
 
           <p className="mt-4 leading-7 text-[var(--muted)]">
-            NestJS 기반 REST API 개발과 프론트엔드 UI 기능 구현을 함께 담당하고
-            있습니다. Prisma ORM 데이터 모델링, Swagger 문서화, GitHub PR 협업을
-            진행하고 있습니다.
+            하루가 책장 한 칸이 되는 달력형 독서 기록 서비스를 혼자 만들어
+            운영하고 있습니다. 구현은 Claude Code 에이전트에 맡기고, 동시성과
+            외부 API 약관은 실제 MySQL 테스트와 측정으로 검증했습니다.
           </p>
 
           <div className="mt-6 flex flex-wrap gap-2">
-            {["NestJS", "TypeScript", "Prisma", "Swagger"].map((item) => (
-              <span
-                key={item}
-                className="rounded-full border border-[var(--border)] px-3 py-1 text-xs"
+            {["Spring Boot 4", "React 19", "MySQL 8", "Claude Code"].map(
+              (item) => (
+                <span
+                  key={item}
+                  className="rounded-full border border-[var(--border)] px-3 py-1 text-xs"
+                >
+                  {item}
+                </span>
+              ),
+            )}
+          </div>
+
+          <div className="mt-6 flex flex-wrap gap-3">
+            {currentProject?.links?.website && (
+              <a
+                href={currentProject.links.website}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full bg-[var(--primary)] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[var(--primary-hover)]"
               >
-                {item}
-              </span>
-            ))}
+                서비스 열기
+              </a>
+            )}
+            <Link
+              href="/projects/doksoing"
+              className="rounded-full border border-[var(--border)] px-4 py-2 text-sm font-semibold"
+            >
+              케이스 스터디
+            </Link>
           </div>
         </div>
       </section>
@@ -116,10 +141,10 @@ export default function HomePage() {
 
         <div className="space-y-4">
           {[
-            "성능 병목을 분석하고 개선하는 과정에 흥미를 느낍니다.",
-            "API 설계부터 프론트엔드 연동 흐름까지 함께 고려합니다.",
+            "성능 병목과 동시성 문제를 측정과 테스트로 확인하고 개선합니다.",
+            "API 설계부터 프론트엔드 화면, 배포까지 함께 만듭니다.",
+            "AI 도구에 일을 맡기되, 판단과 검증은 직접 하고 기록으로 남깁니다.",
             "트러블슈팅과 학습 내용을 블로그에 꾸준히 기록합니다.",
-            "협업을 위해 문서화와 PR 리뷰 문화를 중요하게 생각합니다.",
           ].map((item) => (
             <div
               key={item}
@@ -161,9 +186,9 @@ export default function HomePage() {
         </h2>
 
         <p className="mt-4 max-w-3xl leading-8 text-[var(--muted)]">
-          질문 목록 조회 API에서 응답 속도 저하 문제를 발견했습니다. StopWatch와
-          EXPLAIN으로 병목 지점을 분석하고, 복합 인덱스 + QueryDSL 동적 쿼리를
-          적용해 성능을 개선했습니다.
+          최근 질문 목록 조회 API가 416ms 걸렸습니다. EXPLAIN에서 정렬이
+          filesort로 처리되는 것을 확인하고, 복합 인덱스와 projectId 유무에
+          따른 동적 조인을 적용해 45ms로 줄였습니다 (본인 PR #347).
         </p>
 
         <div className="mt-8 grid gap-4 md:grid-cols-3">

@@ -1,14 +1,12 @@
 import Link from "next/link";
 import ThemeToggle from "@/components/ThemeToggle";
+import { projects } from "@/data/projects";
 
+// 대표 프로젝트 먼저, 그다음 Archive (projects.ts 순서를 따름)
 const projectMenus = [
-  { name: "Passion Load", slug: "passion-load" },
-  { name: "SODA", slug: "soda" },
-  { name: "DoDream", slug: "dodream" },
-  { name: "Nilili", slug: "nilili" },
-  { name: "Mango-Market", slug: "mango-market" },
-  { name: "Animal World", slug: "animal-world" },
-];
+  ...projects.filter((project) => project.isFeatured),
+  ...projects.filter((project) => !project.isFeatured),
+].map((project) => ({ name: project.title, slug: project.slug }));
 
 export default function Header() {
   return (

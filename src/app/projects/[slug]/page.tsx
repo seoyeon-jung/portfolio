@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { projects } from "@/data/projects";
+import { AwardBadge } from "@/components/ProjectCard";
+import { projects, type ProblemSolving } from "@/data/projects";
 
 type Props = {
   params: Promise<{
@@ -58,6 +59,8 @@ export default async function ProjectDetailPage({ params }: Props) {
         </h1>
 
         <p className="mt-3 text-xl text-[var(--muted)]">{project.subtitle}</p>
+
+        {project.award && <AwardBadge award={project.award} />}
 
         <p className="mt-6 max-w-3xl leading-7 text-[var(--muted)]">
           {project.description}
@@ -145,6 +148,28 @@ export default async function ProjectDetailPage({ params }: Props) {
         </ul>
       </Section>
 
+      {project.problemSolving && project.problemSolving.length > 0 && (
+        <Section title="문제 해결">
+          <div className="space-y-6">
+            {project.problemSolving.map((item, index) => (
+              <CaseStudy key={item.title} index={index + 1} item={item} />
+            ))}
+          </div>
+        </Section>
+      )}
+
+      {project.aiUsage && project.aiUsage.length > 0 && (
+        <Section title="AI 활용">
+          <ul className="space-y-3">
+            {project.aiUsage.map((item) => (
+              <li key={item} className="leading-7 text-[var(--muted)]">
+                • {item}
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
       <Section title="내가 한 일">
         <ul className="space-y-3">
           {project.contributions.map((item) => (
@@ -155,7 +180,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         </ul>
       </Section>
 
-      {project.troubleshooting && (
+      {!project.problemSolving && project.troubleshooting && (
         <Section title="트러블슈팅">
           <ul className="space-y-3">
             {project.troubleshooting.map((item) => (
@@ -167,6 +192,53 @@ export default async function ProjectDetailPage({ params }: Props) {
         </Section>
       )}
     </article>
+  );
+}
+
+function CaseStudy({ index, item }: { index: number; item: ProblemSolving }) {
+  const rows: { label: string; content: React.ReactNode }[] = [
+    { label: "문제", content: item.problem },
+    { label: "원인", content: item.cause },
+    {
+      label: "선택지",
+      content: (
+        <ul className="space-y-1">
+          {item.options.map((option) => (
+            <li key={option}>· {option}</li>
+          ))}
+        </ul>
+      ),
+    },
+    { label: "결정", content: item.decision },
+    { label: "결과", content: item.result },
+  ];
+
+  return (
+    <div className="rounded-2xl border border-[var(--border)] bg-[var(--card-soft)] p-6">
+      <h3 className="text-lg font-extrabold text-[var(--foreground)]">
+        <span className="mr-2 text-[var(--primary)]">
+          {String(index).padStart(2, "0")}
+        </span>
+        {item.title}
+      </h3>
+
+      <dl className="mt-5 space-y-4">
+        {rows.map((row) => (
+          <div key={row.label} className="grid gap-1 md:grid-cols-[5rem_1fr]">
+            <dt
+              className={`text-sm font-bold ${
+                row.label === "결과"
+                  ? "text-[var(--primary)]"
+                  : "text-[var(--foreground)]"
+              }`}
+            >
+              {row.label}
+            </dt>
+            <dd className="leading-7 text-[var(--muted)]">{row.content}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   );
 }
 

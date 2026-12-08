@@ -22,6 +22,8 @@ export default function ProjectCard({ project }: { project: Project }) {
             <p className="mt-1 text-sm text-[var(--muted)]">
               {project.subtitle}
             </p>
+
+            {project.award && <AwardBadge award={project.award} />}
           </div>
 
           <span className="rounded-full border border-[var(--border)] px-3 py-1 text-xs text-[var(--muted)]">
@@ -61,5 +63,14 @@ export default function ProjectCard({ project }: { project: Project }) {
         </Link>
       </div>
     </article>
+  );
+}
+
+export function AwardBadge({ award }: { award: string }) {
+  return (
+    <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[var(--primary)] px-3 py-1 text-xs font-bold text-white">
+      <span aria-hidden="true">★</span>
+      {award}
+    </span>
   );
 }
