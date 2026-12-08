@@ -1,7 +1,7 @@
 # Jung Seoyeon Portfolio
 
 정서연 개인 포트폴리오 웹사이트입니다.  
-백엔드 / 풀스택 개발 경험, 프로젝트 성과, 기술 스택, 학습 기록을 정리했습니다.
+프로젝트 케이스 스터디, 성과, 기술 스택, 학습 기록을 정리했습니다.
 
 ## 🔗 배포 링크
 ```txt
@@ -10,20 +10,36 @@ https://seoyeon-portfolio-two.vercel.app/
 
 ## 👩‍💻 소개
 
-문제를 분석하고, 구조로 해결하는 백엔드 / 풀스택 개발자 정서연입니다.
+서비스를 끝까지 만드는 Software Developer 정서연입니다.
 
-Java / Spring 기반 백엔드 개발을 중심으로 확장 가능한 서비스 설계와 성능 개선에 관심이 있으며,
-React 기반 프론트엔드 경험을 바탕으로 API 설계부터 UI 연동까지 서비스 흐름을 이해하며 개발합니다.
+Java/Spring 백엔드를 중심으로, 프론트엔드와 AI 도구까지 활용해 서비스를 끝까지 만듭니다.
+성능 병목과 동시성 문제는 측정과 테스트로 확인하고 개선하며, 그 과정을 기록으로 남깁니다.
+
+## 🎨 디자인
+
+꾸밈보다 **프로젝트 내용과 수치가 먼저 읽히는 것**을 목표로 한 무채색 미니멀 디자인입니다.
+
+| 항목 | 내용 | 이유 |
+|---|---|---|
+| 색상 | 흰색 / 검정 계열 무채색 팔레트 (다크 모드 지원) | 강조를 색 대신 굵기·크기·명도 차이로 표현해 수치와 결과에 시선이 가도록 함 |
+| 폰트 | Pretendard (`next/font/local` 셀프 호스팅) | 한글 가독성이 좋고, 외부 요청 없이 빌드 시 preload되어 레이아웃 흔들림(CLS)을 줄임 |
+| 레이아웃 | 본문 폭 `max-w-3xl`, `01 About` ~ `06 Contact` 번호 섹션 | 한 줄 길이를 줄여 읽기 편하게 하고, 읽는 순서를 번호로 안내 |
+| 프로젝트 목록 | 카드 그리드 대신 리스트형 (기간 \| 제목·설명·기술) | 여러 프로젝트를 한눈에 비교하기 쉬움 |
+| 프로젝트 상세 | 아티클형 레이아웃, 문제 → 원인 → 선택지 → 결정 → 결과 케이스 스터디 | 문서처럼 위에서 아래로 읽히도록 구성 |
+| 한글 줄바꿈 | `word-break: keep-all` | 단어 중간에서 줄이 바뀌지 않도록 함 |
+
+참고한 레퍼런스: [Brittany Chiang v4](https://github.com/bchiang7/v4), [Scrimba: 10 minimal portfolio examples](https://scrimba.com/articles/minimal-web-developer-portfolio-examples/)
 
 ## 🛠 기술 스택
 
 ### Frontend
 
-- Next.js
+- Next.js (App Router)
 - TypeScript
 - React
 - Tailwind CSS
 - next-themes
+- Pretendard (`next/font/local`)
 
 ### Deployment
 
@@ -33,10 +49,10 @@ React 기반 프론트엔드 경험을 바탕으로 API 설계부터 UI 연동�
 
 - 반응형 포트폴리오 웹사이트
 - 라이트 / 다크 모드 지원
-- 프로젝트 목록 및 상세 페이지
-- Header 프로젝트 드롭다운 메뉴
+- 프로젝트 목록 (대표 프로젝트 / Archive) 및 상세 페이지
+- 대표 프로젝트 케이스 스터디 (문제 → 원인 → 선택지 → 결정 → 결과)
 - SEO Metadata 설정
-- App Router 기반 페이지 구성
+- 정적 생성(SSG) 기반 프로젝트 상세 페이지
 - 데이터 기반 프로젝트 관리 구조
 
 ## 📌 프로젝트 구성
@@ -48,6 +64,8 @@ src
 │   ├── layout.tsx
 │   ├── globals.css
 │   ├── icon.tsx
+│   ├── fonts
+│   │   └── PretendardVariable.woff2
 │   └── projects
 │       ├── page.tsx
 │       └── [slug]
@@ -65,54 +83,52 @@ src
 
 ### Home
 
-- 자기소개
-- 핵심 경험
-- SODA 성능 개선 Case Study
-- 기술 스택
-- 주요 프로젝트
-- Contact
+- Hero: 자기소개
+- 01 About: 일하는 방식
+- 02 Now: 현재 운영 중인 서비스 (독서잉)
+- 03 Experience: 핵심 경험 + SODA 성능 개선 Case Study
+- 04 Projects: 대표 프로젝트
+- 05 Skills: 기술 스택
+- 06 Contact
 
 ### Projects
 
-- Backend / Fullstack 프로젝트
-- Frontend Archive 프로젝트
+- 대표 프로젝트: 케이스 스터디 형식
+- Archive: 팀 프로젝트, NDA 프로젝트, 2022~2023년 프로젝트
 - 프로젝트 상세 페이지
 
 ## 🚀 대표 프로젝트
 
-### Passion Load Service
+### 독서잉
 
-NestJS 기반 백엔드 API와 프론트엔드 화면 개발을 함께 담당하는 풀스택 프로젝트입니다.
+하루가 책장 한 칸이 되는 달력형 독서 기록 서비스입니다. 기획부터 배포까지 1인 개발했습니다.
 
-- NestJS 기반 REST API 설계 및 구현
-- Prisma ORM 기반 데이터 모델링
-- 프론트엔드 UI 기능 개발 및 API 연동
-- Swagger 문서화 및 GitHub PR 협업
+- 동시 요청 100개에서도 '읽는 중 최대 10권' 유지 (실제 MySQL 테스트)
+- YES24 약관에 맞춰 도서 정보는 DB 대신 메모리 캐시로만 보관
+- 기록 317만 행으로 인덱스 4개 안을 측정해 결정
+- 테스트 349개, 실제 독서 기록 126권으로 운영 QA
 
 ### SODA
 
 웹 에이전시와 고객사 간 협업을 위한 프로젝트 관리 플랫폼입니다.
 
-- 프로젝트 관리 API 개발
-- QueryDSL 기반 동적 쿼리 설계
-- 질문 목록 조회 API 성능 개선
-- 응답 속도 416ms → 45ms 개선
-- DDD 기반 멀티 모듈 아키텍처 리팩토링
+- 최근 질문 목록 API 416ms → 45ms (본인, PR #347)
+- 프로젝트별 질문 목록 API 661ms → 129ms (본인, PR #351)
+- 팀 부하 테스트 최대 TPS 2.3 → 약 200 (팀 성과)
 
 ### DoDream
 
-개발자 학습 문제 공유 플랫폼입니다.
+개발자가 직접 문제집을 만들고 풀며 공유하는 학습 플랫폼입니다.
 
-- 문제집 CRUD 기능 개발
-- SSE 기반 실시간 댓글 알림 구현
-- 문제 풀이 제출 및 결과 비교 기능 개발
-- 북마크 및 좋아요 기능 구현
+- KOSTA 최종 프로젝트 최우수상
+- 팀장 + 프론트엔드 총괄 (프론트 커밋 343개 중 194개)
+- 문제집 도메인 백엔드와 테스트 64개
 
 ## ⚙️ 로컬 실행 방법
 
 ```bash
 git clone https://github.com/seoyeon-jung/portfolio.git
-cd your-repository-name
+cd portfolio
 npm install
 npm run dev
 ```
@@ -159,7 +175,23 @@ npm install next-themes
   techStack: ["React", "TypeScript", "NestJS"],
   highlights: ["주요 성과"],
   contributions: ["내가 한 일"],
+  isFeatured: true, // true면 대표 프로젝트, 생략하면 Archive
 }
+```
+
+대표 프로젝트에는 `problemSolving`으로 케이스 스터디를 추가할 수 있습니다.
+
+```ts
+problemSolving: [
+  {
+    title: "문제 해결 제목",
+    problem: "문제 (가능하면 수치로)",
+    cause: "원인",
+    options: ["선택지 A", "선택지 B"],
+    decision: "결정과 이유",
+    result: "결과 (가능하면 수치로)",
+  },
+],
 ```
 
 상세 페이지 URL:
